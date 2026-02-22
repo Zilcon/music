@@ -1,0 +1,23 @@
+{
+  "name": "J-ROCK INFO",
+  "short_name": "J-ROCK",
+  "description": "BAND-MAID, BABYMETAL, 羊文学の最新情報を一括チェック",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a080d",
+  "theme_color": "#e8195a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

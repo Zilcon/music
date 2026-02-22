@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J-ROCK INFO – 最新情報</title>
+  <meta name="description" content="BAND-MAID・BABYMETAL・羊文学 の最新ニュース、リリース、動画情報を一括表示" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- PWA & iOS Specific Meta Tags -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e8195a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="J-ROCK INFO" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">J<span class="logo-dash">-</span>ROCK <span class="logo-sub">INFO</span></div>
+      <p class="header-desc" id="band-subtitle">バンドを選択してください</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ── バンドセレクター ── -->
+    <section class="band-selector" role="tablist" aria-label="バンド選択">
+      <button class="band-btn active" data-band="band-maid" style="--band-color:#e8195a; --band-color-light:#ff6ba8"
+        role="tab" aria-selected="true" id="band-btn-band-maid">
+        <span class="band-emoji">🎸</span>
+        <span class="band-name">BAND-MAID</span>
+      </button>
+      <button class="band-btn" data-band="babymetal" style="--band-color:#9b59b6; --band-color-light:#c39bd3" role="tab"
+        aria-selected="false" id="band-btn-babymetal">
+        <span class="band-emoji">🤘</span>
+        <span class="band-name">BABYMETAL</span>
+      </button>
+      <button class="band-btn" data-band="hitsujibungaku" style="--band-color:#16a085; --band-color-light:#1abc9c"
+        role="tab" aria-selected="false" id="band-btn-hitsujibungaku">
+        <span class="band-emoji">🐑</span>
+        <span class="band-name">羊文学</span>
+      </button>
+    </section>
+
+    <!-- 公式リンクボタン -->
+    <div class="official-links">
+      <a href="#" id="official-site-link" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <span class="icon">🏠</span> 公式サイト
+      </a>
+      <a href="#" id="official-yt-link" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <span class="icon">📺</span> YouTube channel
+      </a>
+    </div>
+
+    <!-- ── フィルタータブ ── -->
+    <nav class="filter-nav" role="tablist" aria-label="情報の種類">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+        <span class="icon">✨</span> すべて
+      </button>
+      <button class="filter-btn" data-filter="music" role="tab" aria-selected="false" id="tab-music">
+        <span class="icon">🎵</span> 音楽
+      </button>
+      <button class="filter-btn" data-filter="video" role="tab" aria-selected="false" id="tab-video">
+        <span class="icon">🎬</span> 動画
+      </button>
+      <button class="filter-btn" data-filter="news-jp" role="tab" aria-selected="false" id="tab-news-jp">
+        <span class="icon">📰</span> 国内
+      </button>
+      <button class="filter-btn" data-filter="news-world" role="tab" aria-selected="false" id="tab-news-world">
+        <span class="icon">🌐</span> 海外
+      </button>
+    </nav>
+
+    <!-- ステータスバー -->
+    <div class="status-bar">
+      <span id="item-count" class="item-count">読み込み中...</span>
+      <button class="refresh-btn" id="refresh-btn" title="最新情報に更新">
+        <span class="refresh-icon" id="refresh-icon">↻</span> 更新
+      </button>
+    </div>
+
+    <!-- スケルトン -->
+    <div class="skeleton-grid" id="skeleton-grid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <!-- カードグリッド -->
+    <div class="cards-grid" id="cards-grid" hidden></div>
+
+    <!-- エラー -->
+    <div class="error-state" id="error-state" hidden>
+      <div class="error-icon">⚠️</div>
+      <p>データの読み込みに失敗しました</p>
+      <button class="refresh-btn" onclick="document.getElementById('refresh-btn').click()">再試行</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>データソース: iTunes JP / Google ニュース / YouTube 公式</p>
+    <p class="footer-update" id="last-updated"></p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW registered!', reg))
+          .catch(err => console.log('SW registration failed!', err));
+      });
+    }
+  </script>
+</body>
+
+</html>
